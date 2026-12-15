@@ -1,0 +1,86 @@
+<section class="skills-page">
+    <div class="page-heading">
+        <h1>Explore Skills</h1>
+
+        <form action="/skills" method="GET" class="search-form">
+            <input type="text" name="search" placeholder="Search skills..." value="<%= search %>">
+            <select name="sort">
+                <option value="newest" <%=sort==='newest' ? 'selected' : '' %>>
+                    Newest first
+                </option>
+                <option value="oldest" <%=sort==='oldest' ? 'selected' : '' %>>
+                    Oldest first
+                </option>
+                <option value="title" <%=sort==='title' ? 'selected' : '' %>>
+                    Title A-Z
+                </option>
+            </select>
+            <button type="submit" class="btn btn-primary">Search</button>
+        </form>
+
+        <p>Discover what other students can teach you.</p>
+    </div>
+
+    <% if (skills.length===0) { %>
+        <div class="empty-state">
+            <h2>No skills available yet</h2>
+            <p>Be the first student to share a skill!</p>
+        </div>
+        <% } else { %>
+
+            <div class="skills-grid">
+                <% skills.forEach(skill=> { %>
+                    <article class="skill-card">
+                        <h2>
+                            <a href="/skills/<%= skill._id %>">
+                                <%= skill.title %>
+                            </a>
+                        </h2>
+
+                        <% if (skill.shortDescription) { %>
+                            <p>
+                                <%= skill.shortDescription %>
+                            </p>
+                            <% } %>
+
+                                <span class="skill-category">
+                                    <%= skill.category %>
+                                </span>
+
+                                <p>
+                                    Level: <%= skill.level %>
+                                </p>
+
+                                <p>
+                                    Teacher: <%= skill.owner ? skill.owner.name : 'Unknown' %>
+                                </p>
+
+                                <p>
+                                    Price: <%= skill.price===0 ? 'Free' : '$' + skill.price %>
+                                </p>
+                    </article>
+                    <% }); %>
+            </div>
+
+            <% } %>
+
+                <% if (totalPages> 1) { %>
+                    <div class="pagination">
+                        <% if (page> 1) { %>
+                            <a
+                                href="/skills?page=<%= page - 1 %>&search=<%= encodeURIComponent(search) %>&sort=<%= sort %>">
+                                Previous
+                            </a>
+                            <% } %>
+
+                                <span>Page <%= page %> of <%= totalPages %></span>
+
+                                <% if (page < totalPages) { %>
+                                    <a
+                                        href="/skills?page=<%= page + 1 %>&search=<%= encodeURIComponent(search) %>&sort=<%= sort %>">
+                                        Next
+                                    </a>
+                                    <% } %>
+                    </div>
+                    <% } %>
+</section>

@@ -1,0 +1,25 @@
+<header class="site-header">
+    <div class="logo">
+        <a href="/">SkillSwap</a>
+    </div>
+
+    <nav class="main-nav">
+        <a href="/">Home</a>
+        <a href="/skills">Explore Skills</a>
+        <a href="/reviews">Reviews</a>
+
+        <% if (currentUser) { %>
+            <a href="/skills/create">Share a Skill</a>
+            <a href="/bookings">My Bookings</a>
+            <a href="/bookings/received">Received Bookings</a>
+            <a href="/profile">My Profile</a>
+
+            <form action="/logout" method="POST" class="logout-form">
+                <button type="submit" class="nav-logout-btn">Logout</button>
+            </form>
+            <% } else { %>
+                <a href="/login">Login</a>
+                <a href="/register">Sign Up</a>
+                <% } %>
+    </nav>
+</header>

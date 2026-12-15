@@ -1,0 +1,58 @@
+<section class="auth-container">
+    <h1>Share Your Skill</h1>
+
+    <p>Teach other students something you know.</p>
+
+    <form action="/skills/create" method="POST">
+
+        <div class="form-group">
+            <label for="title">Skill Title</label>
+            <input type="text" id="title" name="title" placeholder="e.g. JavaScript Basics" minlength="3"
+                maxlength="100" required>
+        </div>
+
+        <div class="form-group">
+            <label for="shortDescription">Short Description</label>
+            <input type="text" id="shortDescription" name="shortDescription"
+                placeholder="Write a short summary of your skill..." maxlength="150" required>
+        </div>
+
+        <div class="form-group">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="5" minlength="20"
+                placeholder="Describe what you can teach..." required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" name="category" required>
+                <option value="">Select a category</option>
+                <option value="Programming">Programming</option>
+                <option value="Languages">Languages</option>
+                <option value="Design">Design</option>
+                <option value="Music">Music</option>
+                <option value="Business">Business</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="level">Level</label>
+            <select id="level" name="level">
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="price">Price (0 = Free)</label>
+            <input type="number" id="price" name="price" min="0" value="0">
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Publish Skill
+        </button>
+
+    </form>
+</section>

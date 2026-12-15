@@ -1,0 +1,92 @@
+<section class="auth-container">
+    <h1>Edit Your Skill</h1>
+    <p>Update the information about your skill.</p>
+
+    <form action="/skills/<%= skill._id %>/edit" method="POST">
+
+        <div class="form-group">
+            <label for="title">Skill Title</label>
+            <input
+                type="text"
+                id="title"
+                name="title"
+                value="<%= skill.title %>"
+                minlength="3"
+                maxlength="100"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="shortDescription">Short Description</label>
+            <input
+                type="text"
+                id="shortDescription"
+                name="shortDescription"
+                value="<%= skill.shortDescription || '' %>"
+                maxlength="150"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="description">Full Description</label>
+            <textarea
+                id="description"
+                name="description"
+                rows="5"
+                minlength="20"
+                required
+            ><%= skill.description %></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" name="category" required>
+                <% const categories = ['Programming', 'Languages', 'Design', 'Music', 'Business', 'Other']; %>
+                <% categories.forEach(category => { %>
+                    <option
+                        value="<%= category %>"
+                        <%= skill.category === category ? 'selected' : '' %>
+                    >
+                        <%= category %>
+                    </option>
+                <% }); %>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="level">Level</label>
+            <select id="level" name="level">
+                <% const levels = ['Beginner', 'Intermediate', 'Advanced']; %>
+                <% levels.forEach(level => { %>
+                    <option
+                        value="<%= level %>"
+                        <%= skill.level === level ? 'selected' : '' %>
+                    >
+                        <%= level %>
+                    </option>
+                <% }); %>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="price">Price (0 = Free)</label>
+            <input
+                type="number"
+                id="price"
+                name="price"
+                min="0"
+                value="<%= skill.price %>"
+            >
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Save Changes
+        </button>
+    </form>
+
+    <p class="auth-link">
+        <a href="/skills/<%= skill._id %>">Cancel</a>
+    </p>
+</section>

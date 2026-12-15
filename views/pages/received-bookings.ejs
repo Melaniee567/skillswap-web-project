@@ -1,0 +1,80 @@
+
+<section class="auth-container">
+    <h1>Received Bookings</h1>
+    <p>Here you can view booking requests from students interested in your skills.</p>
+
+    <% if (bookings.length === 0) { %>
+        <div class="empty-state">
+            <h2>No requests yet</h2>
+            <p>When students book your skills, their requests will appear here.</p>
+            <a href="/skills" class="btn btn-primary">Explore Skills</a>
+        </div>
+    <% } else { %>
+
+        <div class="bookings-list">
+            <% bookings.forEach(booking => { %>
+                <article class="skill-card">
+                    <h2>
+                        <%= booking.skill ? booking.skill.title : 'Skill unavailable' %>
+                    </h2>
+
+                    <p>
+                        <strong>Student:</strong>
+                        <%= booking.student ? booking.student.name : 'Unknown' %>
+                    </p>
+
+                    <p>
+                        <strong>Email:</strong>
+                        <%= booking.student ? booking.student.email : 'Not available' %>
+                    </p>
+
+                    <p>
+                        <strong>Session date:</strong>
+                        <%= new Date(booking.sessionDate).toLocaleString() %>
+                    </p>
+
+                    <p>
+                        <strong>Message:</strong>
+                        <%= booking.message || 'No message provided' %>
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        <%= booking.status %>
+                    </p>
+
+                    <% if (booking.status === 'pending') { %>
+                        <div class="booking-actions">
+                            <form action="/bookings/<%= booking._id %>/status" method="POST">
+                                <input type="hidden" name="status" value="accepted">
+                                <button type="submit" class="btn btn-primary">
+                                    Accept
+                                </button>
+                            </form>
+
+                            <form action="/bookings/<%= booking._id %>/status" method="POST">
+                                <input type="hidden" name="status" value="rejected">
+                                <button type="submit" class="btn btn-danger">
+                                    Reject
+                                </button>
+                            </form>
+                        </div>
+                    <% } %>
+
+                    <% if (booking.status === 'accepted') { %>
+                        <div class="booking-actions">
+                            <form action="/bookings/<%= booking._id %>/status" method="POST">
+                                <input type="hidden" name="status" value="completed">
+                                <button type="submit" class="btn btn-primary">
+                                    Complete Session
+                                </button>
+                            </form>
+                        </div>
+                    <% } %>
+
+                </article>
+            <% }); %>
+        </div>
+
+    <% } %>
+</section>

@@ -1,0 +1,85 @@
+<section class="auth-container">
+    <h1>My Bookings</h1>
+    <p>Here you can view the sessions you have requested.</p>
+
+    <% if (bookings.length===0) { %>
+        <div class="empty-state">
+            <h2>No bookings yet</h2>
+            <p>You haven't booked any skills. Explore the catalog to find something interesting!</p>
+            <a href="/skills" class="btn btn-primary">Explore Skills</a>
+        </div>
+        <% } else { %>
+
+            <div class="bookings-list">
+                <% bookings.forEach(booking=> { %>
+                    <article class="skill-card">
+                        <h2>
+                            <%= booking.skill ? booking.skill.title : 'Skill unavailable' %>
+                        </h2>
+
+                        <p>
+                            <strong>Session date:</strong>
+                            <%= new Date(booking.sessionDate).toLocaleString() %>
+                        </p>
+
+                        <p>
+                            <strong>Status:</strong>
+                            <%= booking.status %>
+                        </p>
+
+                        <% if (booking.status==='pending' || booking.status==='rejected' ) { %>
+                            <div class="booking-actions">
+                                <form action="/bookings/<%= booking._id %>/delete" method="POST"
+                                    onsubmit="return confirm('Are you sure you want to delete this booking?');">
+                                    <button type="submit" class="btn btn-danger">
+                                        Delete Booking
+                                    </button>
+                                </form>
+                            </div>
+                            <% } %>
+
+                                <% if (booking.status==='completed' &&
+                                    !reviewedBookingIds.includes(booking._id.toString())) { %>
+
+                                    <div class="review-section">
+                                        <h3>Leave a Review</h3>
+
+                                        <form action="/reviews/<%= booking._id %>" method="POST">
+                                            <div class="form-group">
+                                                <label for="rating-<%= booking._id %>">Rating</label>
+                                                <select id="rating-<%= booking._id %>" name="rating" required>
+                                                    <option value="">Select rating</option>
+                                                    <option value="5">5 - Excellent</option>
+                                                    <option value="4">4 - Very Good</option>
+                                                    <option value="3">3 - Good</option>
+                                                    <option value="2">2 - Fair</option>
+                                                    <option value="1">1 - Poor</option>
+                                                </select>
+                                            </div>
+
+                                            <div class="form-group">
+                                                <label for="comment-<%= booking._id %>">Comment</label>
+                                                <textarea id="comment-<%= booking._id %>" name="comment" rows="3"
+                                                    maxlength="500" placeholder="Share your experience..."></textarea>
+                                            </div>
+
+                                            <button type="submit" class="btn btn-primary">
+                                                Submit Review
+                                            </button>
+                                        </form>
+                                    </div>
+
+                                    <% } else if (reviewedBookingIds.includes(booking._id.toString())) { %>
+                                        <p>You have already reviewed this session.</p>
+                                        <% } %>
+
+                                            <p>
+                                                <strong>Message:</strong>
+                                                <%= booking.message || 'No message provided' %>
+                                            </p>
+                    </article>
+                    <% }); %>
+            </div>
+
+            <% } %>
+</section>
